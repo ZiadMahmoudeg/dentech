@@ -8,6 +8,7 @@ import {
   normalizeRole,
   registerUser,
 } from "./auth";
+import { ADMIN_USERNAME } from "./db";
 
 export type AuthFormState = { error: string } | null;
 
@@ -25,7 +26,7 @@ export async function signInAction(
   if (!email || !password) {
     return { error: "Enter your email and password to continue." };
   }
-  if (!EMAIL_PATTERN.test(email)) {
+  if (email !== ADMIN_USERNAME && !EMAIL_PATTERN.test(email)) {
     return { error: "That email address doesn't look right." };
   }
 

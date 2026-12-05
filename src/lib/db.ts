@@ -7,6 +7,8 @@ import { hashPassword } from "./password";
 
 export const DEMO_EMAIL = "demo@denttrain.com";
 export const DEMO_PASSWORD = "demo1234";
+export const ADMIN_USERNAME = "admin";
+export const ADMIN_PASSWORD = "admin";
 
 function resolveDataDir(): string {
   const localDir = path.join(process.cwd(), ".data");
@@ -50,24 +52,40 @@ function openDatabase(): DatabaseSync {
     );
   `);
 
+  const insertSeedUser = database.prepare(
+    "INSERT OR IGNORE INTO users (id, name, email, password_hash, role, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+  );
+
   const { count } = database
     .prepare("SELECT COUNT(*) AS count FROM users")
     .get() as { count: number };
 
   if (count === 0) {
     // Seeded so the project can be demoed without signing up first.
-    database
-      .prepare(
-        "INSERT OR IGNORE INTO users (id, name, email, password_hash, role, created_at) VALUES (?, ?, ?, ?, ?, ?)",
-      )
-      .run(
-        randomUUID(),
-        "Nour Ahmed",
-        DEMO_EMAIL,
-        hashPassword(DEMO_PASSWORD),
-        "trainee",
-        new Date().toISOString(),
-      );
+    insertSeedUser.run(
+      randomUUID(),
+      "Nour Ahmed",
+      DEMO_EMAIL,
+      hashPassword(DEMO_PASSWORD),
+      "trainee",
+      new Date().toISOString(),
+    );
+  }
+
+  // Ensure the quick admin account exists on both new and existing databases.
+  const existingAdmin = database
+    .prepare("SELECT id FROM users WHERE email = ?")
+    .get(ADMIN_USERNAME);
+
+  if (!existingAdmin) {
+    insertSeedUser.run(
+      randomUUID(),
+      "Admin",
+      ADMIN_USERNAME,
+      hashPassword(ADMIN_PASSWORD),
+      "provider",
+      new Date().toISOString(),
+    );
   }
 
   return database;
