@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/* Follow the data-theme attribute set by the inline script in the root
+   layout instead of the OS preference, so the toggle and the pre-paint
+   script always agree. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  /* Clean Medical SaaS palette */
+  --color-ice: #f6fbfc;
+  --color-frost: #eef8fa;
+  --color-surface: #ffffff;
+  --color-line: #d7ecf2;
+  --color-sea: #0a2e38;
+  --color-muted: #47636d;
+  --color-primary: #0e7490;
+  --color-primary-deep: #0b5b70;
+  --color-primary-soft: #ddf2f8;
+  --color-on-primary: #ffffff;
+  --color-verified: #059669;
+  --color-verified-soft: #d5f5e8;
+  --color-verified-ink: #047857;
+  --color-warn: #b45309;
+  --color-warn-soft: #fef3e2;
+  --color-panel: #0a2e38;
+
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Dark palette — swapped in before first paint by the theme script in the
+   root layout. Every utility below references these variables, so one
+   attribute flip restyles the whole app. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-ice: #0b1519;
+  --color-frost: #101f25;
+  --color-surface: #13242c;
+  --color-line: #213a44;
+  --color-sea: #e9f4f7;
+  --color-muted: #9ab2bb;
+  --color-primary: #22a7cc;
+  --color-primary-deep: #1b8bad;
+  --color-primary-soft: #0f2e39;
+  --color-on-primary: #04222b;
+  --color-verified: #34d399;
+  --color-verified-soft: #0c2f26;
+  --color-verified-ink: #6ee7b7;
+  --color-warn: #f5b445;
+  --color-warn-soft: #2e2313;
+  /* --color-panel intentionally stays dark: the CTA is a brand panel in
+     both themes, and white copy sits on it in either mode. */
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-ice);
+    color: var(--color-sea);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern";
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Interaction layer.
+
+   Tailwind utilities live in the utilities layer, so these component classes
+   win over a plain `transition-colors` on the same element, and can still be
+   overridden by any utility a specific button needs.
+   --------------------------------------------------------------------------- */
+@layer components {
+  /* Primary / filled action. Colours, a small lift, and a soft glow. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold;
+    transition:
+      background-color 180ms cubic-bezier(0.2, 0.7, 0.3, 1),
+      border-color 180ms cubic-bezier(0.2, 0.7, 0.3, 1),
+      color 180ms cubic-bezier(0.2, 0.7, 0.3, 1),
+      box-shadow 220ms cubic-bezier(0.2, 0.7, 0.3, 1),
+      transform 160ms cubic-bezier(0.2, 0.7, 0.3, 1);
+    will-change: transform;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-on-primary;
+    box-shadow: 0 1px 2px rgba(10, 46, 56, 0.12);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    @apply bg-primary-deep;
+    transform: translateY(-1px);
+    box-shadow:
+      0 2px 4px rgba(10, 46, 56, 0.12),
+      0 10px 24px -12px rgba(14, 116, 144, 0.65);
+  }
+
+  /* Outline / secondary. Border and text warm up, plus the same lift. */
+  .btn-outline {
+    @apply border border-line bg-surface text-sea;
+    box-shadow: 0 1px 2px rgba(10, 46, 56, 0.06);
+  }
+
+  .btn-outline:hover:not(:disabled) {
+    @apply border-primary text-primary;
+    transform: translateY(-1px);
+    box-shadow:
+      0 2px 4px rgba(10, 46, 56, 0.06),
+      0 10px 24px -16px rgba(14, 116, 144, 0.5);
+  }
+
+  /* Text-only action. No box, so it only shifts colour and nudges. */
+  .btn-ghost {
+    @apply text-muted;
+    transition:
+      color 160ms cubic-bezier(0.2, 0.7, 0.3, 1),
+      transform 160ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    @apply text-primary;
+  }
+
+  /* Press feedback, shared by every button. */
+  .btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+    transition-duration: 90ms;
+  }
+
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-70;
+  }
+
+  /* Lift for clickable cards. */
+  .card-lift {
+    transition:
+      transform 200ms cubic-bezier(0.2, 0.7, 0.3, 1),
+      box-shadow 240ms cubic-bezier(0.2, 0.7, 0.3, 1),
+      border-color 200ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 2px 6px rgba(10, 46, 56, 0.06),
+      0 22px 44px -26px rgba(14, 116, 144, 0.45);
+  }
+
+  /* One-time entrance for the hero, staggered with --enter-delay. */
+  .enter {
+    animation: rise 620ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .card-lift {
+    transform: none !important;
+  }
+
+  .enter {
+    animation: none !important;
+  }
+}
