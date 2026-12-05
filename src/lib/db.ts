@@ -1,20 +1,35 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { hashPassword } from "./password";
 
-const dataDir = path.join(process.cwd(), ".data");
-const dbFile = path.join(dataDir, "denttrain.db");
-
 export const DEMO_EMAIL = "demo@denttrain.com";
 export const DEMO_PASSWORD = "demo1234";
 
+function resolveDataDir(): string {
+  const localDir = path.join(process.cwd(), ".data");
+  try {
+    fs.mkdirSync(localDir, { recursive: true });
+    fs.accessSync(localDir, fs.constants.W_OK);
+    return localDir;
+  } catch {
+    // Serverless hosts (e.g. Vercel) mount the project directory read-only;
+    // fall back to the OS temp directory so the demo database can still run.
+    const tmpDir = path.join(os.tmpdir(), "denttrain-data");
+    fs.mkdirSync(tmpDir, { recursive: true });
+    return tmpDir;
+  }
+}
+
 function openDatabase(): DatabaseSync {
-  fs.mkdirSync(dataDir, { recursive: true });
+  const dataDir = resolveDataDir();
+  const dbFile = path.join(dataDir, "denttrain.db");
 
   const database = new DatabaseSync(dbFile);
   database.exec(`
+    PRAGMA busy_timeout = 5000;
     PRAGMA journal_mode = WAL;
     PRAGMA foreign_keys = ON;
 
@@ -43,7 +58,7 @@ function openDatabase(): DatabaseSync {
     // Seeded so the project can be demoed without signing up first.
     database
       .prepare(
-        "INSERT INTO users (id, name, email, password_hash, role, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+        "INSERT OR IGNORE INTO users (id, name, email, password_hash, role, created_at) VALUES (?, ?, ?, ?, ?, ?)",
       )
       .run(
         randomUUID(),
@@ -62,6 +77,13 @@ const globalForDb = globalThis as typeof globalThis & {
   denttrainDb?: DatabaseSync;
 };
 
-// Reused across dev reloads so the file isn't opened (and re-seeded) every time.
-export const db = globalForDb.denttrainDb ?? openDatabase();
-globalForDb.denttrainDb = db;
+/**
+ * Lazily opens and caches the SQLite database so importing this module during
+ * `next build` page-data collection does not lock the database across workers.
+ */
+export function getDb(): DatabaseSync {
+  if (!globalForDb.denttrainDb) {
+    globalForDb.denttrainDb = openDatabase();
+  }
+  return globalForDb.denttrainDb;
+}

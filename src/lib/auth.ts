@@ -1,7 +1,7 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
 import { io } from "next/cache";
-import { db } from "./db";
+import { getDb } from "./db";
 import { hashPassword, verifyPassword } from "./password";
 
 export type Role = "trainee" | "provider";
@@ -30,7 +30,7 @@ export async function createSession(userId: string): Promise<void> {
   const token = randomBytes(32).toString("base64url");
   const expiresAt = Date.now() + SESSION_MS;
 
-  db.prepare(
+  getDb().prepare(
     "INSERT INTO sessions (token_hash, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)",
   ).run(hashToken(token), userId, expiresAt, new Date().toISOString());
 
@@ -49,7 +49,7 @@ export async function destroyCurrentSession(): Promise<void> {
   const token = store.get(SESSION_COOKIE)?.value;
 
   if (token) {
-    db.prepare("DELETE FROM sessions WHERE token_hash = ?").run(hashToken(token));
+    getDb().prepare("DELETE FROM sessions WHERE token_hash = ?").run(hashToken(token));
   }
 
   store.delete(SESSION_COOKIE);
@@ -63,7 +63,7 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token) return null;
 
-  const row = db
+  const row = getDb()
     .prepare(
       `SELECT users.id AS id, users.name AS name, users.email AS email, users.role AS role
          FROM sessions
@@ -92,7 +92,7 @@ export function registerUser(input: {
   password: string;
   role: Role;
 }): AuthResult {
-  const existing = db
+  const existing = getDb()
     .prepare("SELECT id FROM users WHERE email = ?")
     .get(input.email);
 
@@ -101,9 +101,10 @@ export function registerUser(input: {
   }
 
   const userId = randomUUID();
-  db.prepare(
-    "INSERT INTO users (id, name, email, password_hash, role, created_at) VALUES (?, ?, ?, ?, ?, ?)",
-  ).run(
+  getDb()
+    .prepare(
+      "INSERT INTO users (id, name, email, password_hash, role, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+    ).run(
     userId,
     input.name,
     input.email,
@@ -116,7 +117,7 @@ export function registerUser(input: {
 }
 
 export function authenticateUser(email: string, password: string): AuthResult {
-  const row = db
+  const row = getDb()
     .prepare("SELECT id AS id, password_hash AS passwordHash FROM users WHERE email = ?")
     .get(email) as { id: string; passwordHash: string } | undefined;
 
