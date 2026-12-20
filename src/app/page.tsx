@@ -4,6 +4,13 @@ import { HowItWorks } from "@/components/sections/how-it-works";
 import { Featured } from "@/components/sections/featured";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Cta } from "@/components/sections/cta";
+import { listOpportunities } from "@/lib/entities";
+import { Suspense } from "react";
+
+async function FeaturedLive() {
+  const all = await listOpportunities();
+  return <Featured opportunities={all.slice(0, 3)} />;
+}
 
 export default function Home() {
   return (
@@ -11,7 +18,9 @@ export default function Home() {
       <Hero />
       <Problem />
       <HowItWorks />
-      <Featured />
+      <Suspense fallback={<Featured opportunities={[]} />}>
+        <FeaturedLive />
+      </Suspense>
       <Testimonials />
       <Cta />
     </>

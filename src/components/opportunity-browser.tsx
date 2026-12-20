@@ -11,13 +11,24 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { opportunities, cities, tracks } from "@/lib/mock-data";
-import type { Track } from "@/lib/mock-data";
+import { cities, tracks } from "@/lib/mock-data";
+import type { Opportunity, Track } from "@/lib/mock-data";
+import { useI18n } from "./language-provider";
 
-export function OpportunityBrowser() {
+export function OpportunityBrowser({
+  opportunities,
+}: {
+  opportunities: Opportunity[];
+}) {
+  const { t } = useI18n();
   const [query, setQuery] = useState("");
   const [city, setCity] = useState("All cities");
   const [track, setTrack] = useState<Track | "All tracks">("All tracks");
+
+  const cityOptions = useMemo(() => {
+    const dynamicCities = opportunities.map((opp) => opp.city);
+    return Array.from(new Set([...cities, ...dynamicCities]));
+  }, [opportunities]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -34,18 +45,25 @@ export function OpportunityBrowser() {
       }
       return true;
     });
-  }, [query, city, track]);
+  }, [opportunities, query, city, track]);
 
-  const hasFilters = query !== "" || city !== "All cities" || track !== "All tracks";
+  const hasFilters =
+    query !== "" || city !== "All cities" || track !== "All tracks";
+
+  function trackLabel(option: Track | "All tracks") {
+    if (option === "Clinical") return t.opportunities.clinical;
+    if (option === "Prosthetics") return t.opportunities.prosthetics;
+    return t.opportunities.allTracks;
+  }
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-10 lg:py-14">
       <div className="max-w-2xl">
         <h1 className="text-3xl font-semibold tracking-tight text-sea sm:text-4xl">
-          Training opportunities
+          {t.opportunities.title}
         </h1>
         <p className="mt-3 text-lg leading-relaxed text-muted">
-          Supervised clinical and lab positions from verified providers.
+          {t.opportunities.subtitle}
         </p>
       </div>
 
@@ -53,35 +71,37 @@ export function OpportunityBrowser() {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
           <div className="relative flex-1">
             <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+              className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
               aria-hidden="true"
             />
             <label htmlFor="opp-search" className="sr-only">
-              Search opportunities
+              {t.opportunities.searchPlaceholder}
             </label>
             <input
               id="opp-search"
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search title, provider, or specialty"
-              className="w-full rounded-lg border border-line bg-ice py-2.5 pl-10 pr-4 text-sm text-sea placeholder:text-muted focus:border-primary focus:outline-none"
+              placeholder={t.opportunities.searchPlaceholder}
+              className="w-full rounded-lg border border-line bg-ice py-2.5 ps-10 pe-4 text-sm text-sea placeholder:text-muted focus:border-primary focus:outline-none"
             />
           </div>
 
           <div className="flex flex-col gap-4 sm:flex-row">
             <div>
               <label htmlFor="opp-city" className="sr-only">
-                Filter by city
+                {t.opportunities.allCities}
               </label>
               <select
                 id="opp-city"
                 value={city}
                 onChange={(event) => setCity(event.target.value)}
-                className="w-full rounded-lg border border-line bg-ice px-3.5 py-2.5 text-sm text-sea focus:border-primary focus:outline-none sm:w-40"
+                className="w-full rounded-lg border border-line bg-ice px-3.5 py-2.5 text-sm text-sea focus:border-primary focus:outline-none sm:w-44"
               >
-                {cities.map((option) => (
-                  <option key={option}>{option}</option>
+                {cityOptions.map((option) => (
+                  <option key={option} value={option}>
+                    {t.opportunities.cityMap[option] ?? option}
+                  </option>
                 ))}
               </select>
             </div>
@@ -103,7 +123,7 @@ export function OpportunityBrowser() {
                       : "text-muted hover:text-sea"
                   }`}
                 >
-                  {option}
+                  {trackLabel(option)}
                 </button>
               ))}
             </div>
@@ -113,7 +133,10 @@ export function OpportunityBrowser() {
         {hasFilters && (
           <div className="mt-4 flex items-center justify-between border-t border-line pt-4">
             <p className="text-sm text-muted" role="status">
-              {results.length} result{results.length === 1 ? "" : "s"}
+              {results.length}{" "}
+              {results.length === 1
+                ? t.opportunities.resultOne
+                : t.opportunities.resultMany}
             </p>
             <button
               type="button"
@@ -125,7 +148,7 @@ export function OpportunityBrowser() {
               className="btn btn-ghost gap-1.5 px-0 py-0 text-sm font-medium text-primary"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
-              Clear filters
+              {t.opportunities.clearFilters}
             </button>
           </div>
         )}
@@ -134,10 +157,10 @@ export function OpportunityBrowser() {
       {results.length === 0 ? (
         <div className="mt-10 rounded-2xl border border-dashed border-line bg-surface px-6 py-16 text-center">
           <p className="text-base font-semibold text-sea">
-            No opportunities match these filters.
+            {t.opportunities.emptyTitle}
           </p>
           <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted">
-            Try a different city or track — new spots are posted every week.
+            {t.opportunities.emptyBody}
           </p>
           <button
             type="button"
@@ -148,7 +171,7 @@ export function OpportunityBrowser() {
             }}
             className="btn btn-outline mt-6 px-5 py-2.5"
           >
-            Clear filters
+            {t.opportunities.clearFilters}
           </button>
         </div>
       ) : (
@@ -164,16 +187,18 @@ export function OpportunityBrowser() {
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className="rounded-full bg-frost px-2.5 py-1 text-xs font-medium text-sea">
-                      {opp.track}
+                      {opp.track === "Clinical"
+                        ? t.opportunities.clinical
+                        : t.opportunities.prosthetics}
                     </span>
                     {opp.verified ? (
                       <span className="inline-flex items-center gap-1 text-xs font-medium text-verified-ink">
                         <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                        Verified
+                        {t.opportunities.verified}
                       </span>
                     ) : (
                       <span className="text-xs font-medium text-warn">
-                        Pending review
+                        {t.opportunities.pending}
                       </span>
                     )}
                   </div>
@@ -186,15 +211,17 @@ export function OpportunityBrowser() {
                   <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted">
                     <span className="inline-flex items-center gap-1.5">
                       <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                      {opp.city}
+                      {t.opportunities.cityMap[opp.city] ?? opp.city}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                      {opp.hoursPerWeek} h/week
+                      {opp.hoursPerWeek} {t.opportunities.hPerWeek}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                      {isFull ? "Full" : `${seatsLeft} of ${opp.seats} left`}
+                      {isFull
+                        ? t.opportunities.full
+                        : `${seatsLeft} ${t.opportunities.of} ${opp.seats} ${t.opportunities.left}`}
                     </span>
                   </div>
 
@@ -203,9 +230,11 @@ export function OpportunityBrowser() {
                   </p>
 
                   <span className="mt-5 inline-flex items-center gap-1.5 border-t border-line pt-4 text-sm font-semibold text-primary">
-                    {isFull ? "Join waitlist" : "View details"}
+                    {isFull
+                      ? t.opportunities.joinWaitlist
+                      : t.opportunities.viewDetails}
                     <ArrowRight
-                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
                       aria-hidden="true"
                     />
                   </span>

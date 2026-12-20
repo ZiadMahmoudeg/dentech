@@ -1,34 +1,17 @@
+"use client";
+
 import { GraduationCap } from "lucide-react";
 import { Tooth } from "@/components/icons/tooth";
-
-const sides = [
-  {
-    id: "for-trainees",
-    icon: GraduationCap,
-    heading: "For trainees",
-    intro:
-      "You have the theory. What's missing is the chair, the bench, and someone to sign off on your hours.",
-    points: [
-      "Door-to-door rejections — clinics are too busy to take students on",
-      "Observation-only visits that never become real practice",
-      "No official record of the hours you actually put in",
-    ],
-  },
-  {
-    id: "for-providers",
-    icon: Tooth,
-    heading: "For providers",
-    intro:
-      "Your caseload doesn't wait, and a full-time hire isn't always the answer.",
-    points: [
-      "Daily pressure in the chair, the lab, or the CAD/CAM suite",
-      "Hiring full-time is a cost and commitment you can't always take",
-      "Screening reliable trainees eats time you don't have",
-    ],
-  },
-];
+import { useI18n } from "@/components/language-provider";
 
 export function Problem() {
+  const { t } = useI18n();
+
+  const sides = [
+    { id: "for-trainees", icon: GraduationCap, ...t.problem.trainees },
+    { id: "for-providers", icon: Tooth, ...t.problem.providers },
+  ];
+
   return (
     <section
       id="for-providers"
@@ -41,11 +24,10 @@ export function Problem() {
             id="problem-heading"
             className="text-3xl font-semibold tracking-tight text-sea sm:text-4xl"
           >
-            Two sides of the same gap.
+            {t.problem.title}
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted">
-            Practical training is scarce for students and extra hands are
-            scarce for clinics. DentTrain is where the two meet.
+            {t.problem.subtitle}
           </p>
         </div>
 

@@ -1,34 +1,39 @@
+"use client";
+
 import Link from "next/link";
 import { Logo } from "./logo";
-
-const columns = [
-  {
-    heading: "Product",
-    links: [
-      { href: "/opportunities", label: "Browse opportunities" },
-      { href: "/#how-it-works", label: "How it works" },
-      { href: "/register", label: "Get started" },
-    ],
-  },
-  {
-    heading: "For providers",
-    links: [
-      { href: "/register", label: "Post a training spot" },
-      { href: "/#for-providers", label: "Why post with us" },
-      { href: "/login", label: "Provider sign in" },
-    ],
-  },
-  {
-    heading: "Account",
-    links: [
-      { href: "/login", label: "Sign in" },
-      { href: "/register", label: "Create account" },
-      { href: "/dashboard", label: "Dashboard" },
-    ],
-  },
-];
+import { useI18n } from "./language-provider";
 
 export function Footer() {
+  const { t } = useI18n();
+
+  const columns = [
+    {
+      heading: t.footer.product,
+      links: [
+        { href: "/opportunities", label: t.footer.browseOpportunities },
+        { href: "/#how-it-works", label: t.footer.howItWorks },
+        { href: "/register", label: t.footer.getStarted },
+      ],
+    },
+    {
+      heading: t.footer.forProviders,
+      links: [
+        { href: "/register", label: t.footer.postSpot },
+        { href: "/#for-providers", label: t.footer.whyPost },
+        { href: "/login", label: t.footer.providerSignIn },
+      ],
+    },
+    {
+      heading: t.footer.account,
+      links: [
+        { href: "/login", label: t.footer.signIn },
+        { href: "/register", label: t.footer.createAccount },
+        { href: "/dashboard", label: t.footer.dashboard },
+      ],
+    },
+  ];
+
   return (
     <footer className="border-t border-line bg-surface">
       <div className="mx-auto max-w-6xl px-6 py-14">
@@ -36,8 +41,7 @@ export function Footer() {
           <div>
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-              Supervised dental training for students and graduates — with every
-              hour logged, verified, and certificate-ready.
+              {t.brand.tagline}
             </p>
           </div>
 
@@ -63,8 +67,8 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 DentTrain. All rights reserved.</p>
-          <p>All training is supervised by licensed professionals.</p>
+          <p>{t.footer.copyright}</p>
+          <p>{t.footer.disclaimer}</p>
         </div>
       </div>
     </footer>

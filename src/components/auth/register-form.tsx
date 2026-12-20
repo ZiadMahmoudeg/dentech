@@ -6,35 +6,37 @@ import type { ComponentType, SVGProps } from "react";
 import { GraduationCap, Lock, Mail, User } from "lucide-react";
 import { Tooth } from "@/components/icons/tooth";
 import { signUpAction } from "@/lib/auth-actions";
+import { useI18n } from "@/components/language-provider";
 
 type Role = "trainee" | "provider";
 
-const roleOptions: Array<{
-  value: Role;
-  label: string;
-  description: string;
-  icon: ComponentType<SVGProps<SVGSVGElement>>;
-}> = [
-  {
-    value: "trainee",
-    label: "Trainee",
-    description: "Dentistry or prosthetics student / graduate",
-    icon: GraduationCap,
-  },
-  {
-    value: "provider",
-    label: "Training provider",
-    description: "Dentist, clinic, center, or laboratory",
-    icon: Tooth,
-  },
-];
-
 export function RegisterForm() {
+  const { t } = useI18n();
   const [state, formAction, pending] = useActionState(signUpAction, null);
   const [role, setRole] = useState<Role>("trainee");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+
+  const roleOptions: Array<{
+    value: Role;
+    label: string;
+    description: string;
+    icon: ComponentType<SVGProps<SVGSVGElement>>;
+  }> = [
+    {
+      value: "trainee",
+      label: t.register.trainee,
+      description: t.register.traineeDesc,
+      icon: GraduationCap,
+    },
+    {
+      value: "provider",
+      label: t.register.provider,
+      description: t.register.providerDesc,
+      icon: Tooth,
+    },
+  ];
 
   return (
     <form action={formAction} noValidate>
@@ -42,7 +44,7 @@ export function RegisterForm() {
 
       <fieldset>
         <legend className="text-sm font-medium text-sea">
-          I am joining as
+          {t.register.joiningAs}
         </legend>
         <div className="mt-2 grid grid-cols-2 gap-3">
           {roleOptions.map((option) => {
@@ -54,7 +56,7 @@ export function RegisterForm() {
                 type="button"
                 onClick={() => setRole(option.value)}
                 aria-pressed={selected}
-                className={`rounded-xl border p-4 text-left transition-colors ${
+                className={`rounded-xl border p-4 text-start transition-colors ${
                   selected
                     ? "border-primary bg-primary-soft"
                     : "border-line bg-surface hover:border-primary/40"
@@ -79,11 +81,11 @@ export function RegisterForm() {
       <div className="mt-5 space-y-4">
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-sea">
-            Full name
+            {t.register.fullName}
           </label>
           <div className="relative mt-1.5">
             <User
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+              className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
               aria-hidden="true"
             />
             <input
@@ -94,8 +96,8 @@ export function RegisterForm() {
               required
               value={name}
               onChange={(event) => setName(event.target.value)}
-              placeholder="Your full name"
-              className="w-full rounded-lg border border-line bg-surface py-2.5 pl-10 pr-4 text-sm text-sea placeholder:text-muted focus:border-primary focus:outline-none"
+              placeholder={t.register.fullNamePlaceholder}
+              className="w-full rounded-lg border border-line bg-surface py-2.5 ps-10 pe-4 text-sm text-sea placeholder:text-muted focus:border-primary focus:outline-none"
             />
           </div>
         </div>
@@ -105,11 +107,11 @@ export function RegisterForm() {
             htmlFor="register-email"
             className="block text-sm font-medium text-sea"
           >
-            Email
+            {t.register.emailLabel}
           </label>
           <div className="relative mt-1.5">
             <Mail
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+              className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
               aria-hidden="true"
             />
             <input
@@ -120,8 +122,8 @@ export function RegisterForm() {
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              placeholder="you@university.edu"
-              className="w-full rounded-lg border border-line bg-surface py-2.5 pl-10 pr-4 text-sm text-sea placeholder:text-muted focus:border-primary focus:outline-none"
+              placeholder={t.register.emailPlaceholder}
+              className="w-full rounded-lg border border-line bg-surface py-2.5 ps-10 pe-4 text-sm text-sea placeholder:text-muted focus:border-primary focus:outline-none"
             />
           </div>
         </div>
@@ -131,11 +133,11 @@ export function RegisterForm() {
             htmlFor="register-password"
             className="block text-sm font-medium text-sea"
           >
-            Password
+            {t.register.passwordLabel}
           </label>
           <div className="relative mt-1.5">
             <Lock
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+              className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
               aria-hidden="true"
             />
             <input
@@ -147,8 +149,8 @@ export function RegisterForm() {
               minLength={8}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              placeholder="At least 8 characters"
-              className="w-full rounded-lg border border-line bg-surface py-2.5 pl-10 pr-4 text-sm text-sea placeholder:text-muted focus:border-primary focus:outline-none"
+              placeholder={t.register.passwordPlaceholder}
+              className="w-full rounded-lg border border-line bg-surface py-2.5 ps-10 pe-4 text-sm text-sea placeholder:text-muted focus:border-primary focus:outline-none"
             />
           </div>
         </div>
@@ -168,16 +170,16 @@ export function RegisterForm() {
         disabled={pending}
         className="mt-6 w-full rounded-lg bg-primary px-5 py-3.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-deep disabled:cursor-not-allowed disabled:opacity-70"
       >
-        {pending ? "Creating account…" : "Create account"}
+        {pending ? t.register.submitting : t.register.submit}
       </button>
 
       <p className="mt-5 text-center text-sm text-muted">
-        Already have an account?{" "}
+        {t.register.alreadyHave}{" "}
         <Link
           href="/login"
           className="font-semibold text-primary transition-colors hover:text-primary-deep"
         >
-          Sign in
+          {t.register.signInLink}
         </Link>
       </p>
     </form>

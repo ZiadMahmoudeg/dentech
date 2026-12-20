@@ -24,7 +24,7 @@
   --color-warn-soft: #fef3e2;
   --color-panel: #0a2e38;
 
-  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), "Segoe UI", Tahoma, ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Dark palette — swapped in before first paint by the theme script in the

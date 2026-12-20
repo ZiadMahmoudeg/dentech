@@ -6,12 +6,8 @@ import { LayoutDashboard, LogOut, Menu, X } from "lucide-react";
 import { signOutAction } from "@/lib/auth-actions";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
-
-const links = [
-  { href: "/opportunities", label: "Opportunities" },
-  { href: "/#how-it-works", label: "How it works" },
-  { href: "/#for-providers", label: "For providers" },
-];
+import { LanguageToggle } from "./language-toggle";
+import { useI18n } from "./language-provider";
 
 export type NavbarUser = {
   name: string;
@@ -20,6 +16,13 @@ export type NavbarUser = {
 
 export function Navbar({ user = null }: { user?: NavbarUser }) {
   const [open, setOpen] = useState(false);
+  const { t } = useI18n();
+
+  const links = [
+    { href: "/opportunities", label: t.nav.opportunities },
+    { href: "/#how-it-works", label: t.nav.howItWorks },
+    { href: "/#for-providers", label: t.nav.forProviders },
+  ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ice/85 backdrop-blur">
@@ -34,7 +37,8 @@ export function Navbar({ user = null }: { user?: NavbarUser }) {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2 md:flex">
+          <LanguageToggle />
           <ThemeToggle />
           {user ? (
             <>
@@ -48,30 +52,31 @@ export function Navbar({ user = null }: { user?: NavbarUser }) {
               <form action={signOutAction}>
                 <button type="submit" className="btn btn-outline px-4 py-2.5">
                   <LogOut className="h-4 w-4" aria-hidden="true" />
-                  Sign out
+                  {t.nav.signOut}
                 </button>
               </form>
             </>
           ) : (
             <>
               <Link href="/login" className="btn btn-ghost px-3 py-2 text-sea">
-                Sign in
+                {t.nav.signIn}
               </Link>
               <Link href="/register" className="btn btn-primary px-4 py-2.5">
-                Get started
+                {t.nav.getStarted}
               </Link>
             </>
           )}
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
+          <LanguageToggle />
           <ThemeToggle />
           <button
             type="button"
             className="btn btn-ghost h-10 w-10 rounded-lg p-0 text-sea"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             onClick={() => setOpen(!open)}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -106,11 +111,11 @@ export function Navbar({ user = null }: { user?: NavbarUser }) {
                   className="btn btn-outline w-full px-4 py-3"
                   onClick={() => setOpen(false)}
                 >
-                  Dashboard · {user.name.split(" ")[0]}
+                  {t.nav.dashboard} · {user.name.split(" ")[0]}
                 </Link>
                 <form action={signOutAction}>
                   <button type="submit" className="btn btn-primary w-full px-4 py-3">
-                    Sign out
+                    {t.nav.signOut}
                   </button>
                 </form>
               </>
@@ -121,14 +126,14 @@ export function Navbar({ user = null }: { user?: NavbarUser }) {
                   className="btn btn-outline w-full px-4 py-3"
                   onClick={() => setOpen(false)}
                 >
-                  Sign in
+                  {t.nav.signIn}
                 </Link>
                 <Link
                   href="/register"
                   className="btn btn-primary w-full px-4 py-3"
                   onClick={() => setOpen(false)}
                 >
-                  Get started
+                  {t.nav.getStarted}
                 </Link>
               </>
             )}

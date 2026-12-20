@@ -1,29 +1,13 @@
-import { ClipboardCheck, Search, ShieldCheck, UserCheck } from "lucide-react";
+"use client";
 
-const steps = [
-  {
-    icon: Search,
-    heading: "Find your spot",
-    body: "Filter opportunities by track — clinical or prosthetics — city, schedule, and weekly hours.",
-  },
-  {
-    icon: UserCheck,
-    heading: "Apply and get accepted",
-    body: "Send one application. The provider reviews your profile and confirms your seat.",
-  },
-  {
-    icon: ClipboardCheck,
-    heading: "Train and log hours",
-    body: "Show up, do supervised work, and log each session. Your supervisor approves it.",
-  },
-  {
-    icon: ShieldCheck,
-    heading: "Get certified",
-    body: "Once your hours are complete, the platform issues a verifiable completion certificate.",
-  },
-];
+import { ClipboardCheck, Search, ShieldCheck, UserCheck } from "lucide-react";
+import { useI18n } from "@/components/language-provider";
+
+const icons = [Search, UserCheck, ClipboardCheck, ShieldCheck];
 
 export function HowItWorks() {
+  const { t } = useI18n();
+
   return (
     <section
       id="how-it-works"
@@ -36,17 +20,16 @@ export function HowItWorks() {
             id="how-heading"
             className="text-3xl font-semibold tracking-tight text-sea sm:text-4xl"
           >
-            From application to certificate.
+            {t.howItWorks.title}
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted">
-            Four steps, one record. Everything happens in the platform, so no
-            hour goes undocumented.
+            {t.howItWorks.subtitle}
           </p>
         </div>
 
         <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, index) => {
-            const Icon = step.icon;
+          {t.howItWorks.steps.map((step, index) => {
+            const Icon = icons[index] ?? Search;
             return (
               <li key={step.heading} className="bg-surface p-7">
                 <div className="flex items-center justify-between">
