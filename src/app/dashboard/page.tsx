@@ -22,6 +22,9 @@ export default async function DashboardPage() {
   if (!user) {
     redirect("/login");
   }
+  if (user.role === "admin") {
+    redirect("/admin");
+  }
 
   const [
     applications,

@@ -3,7 +3,7 @@ export type Lang = "en" | "ar";
 export const dictionaries = {
   en: {
     brand: {
-      homeAria: "DentTrain home",
+      homeAria: "DenTech home",
       tagline:
         "Supervised dental training for students and graduates — with every hour logged, verified, and certificate-ready.",
     },
@@ -34,14 +34,14 @@ export const dictionaries = {
       signIn: "Sign in",
       createAccount: "Create account",
       dashboard: "Dashboard",
-      copyright: "© 2026 DentTrain. All rights reserved.",
+      copyright: "© 2026 DenTech. All rights reserved.",
       disclaimer: "All training is supervised by licensed professionals.",
     },
     hero: {
       badge: "For dentistry & prosthetics students",
       title: "Supervised dental training, documented hour by hour.",
       subtitle:
-        "DentTrain connects students and graduates with clinics and labs that have real work to share — then turns every shift into verified hours toward your completion certificate.",
+        "DenTech connects students and graduates with clinics and labs that have real work to share — then turns every shift into verified hours toward your completion certificate.",
       browseBtn: "Browse opportunities",
       postBtn: "Post a training spot",
       floatingTitle: "New spot · Cairo",
@@ -87,7 +87,7 @@ export const dictionaries = {
     problem: {
       title: "Two sides of the same gap.",
       subtitle:
-        "Practical training is scarce for students and extra hands are scarce for clinics. DentTrain is where the two meet.",
+        "Practical training is scarce for students and extra hands are scarce for clinics. DenTech is where the two meet.",
       trainees: {
         heading: "For trainees",
         intro:
@@ -155,7 +155,7 @@ export const dictionaries = {
       items: [
         {
           quote:
-            "I sent forty applications on my own before this. Two weeks on DentTrain and I had a chair, a supervisor, and a logbook my university actually accepted.",
+            "I sent forty applications on my own before this. Two weeks on DenTech and I had a chair, a supervisor, and a logbook my university actually accepted.",
           name: "Nour A.",
           role: "5th-year dentistry student",
           location: "Cairo",
@@ -255,7 +255,7 @@ export const dictionaries = {
       aboutProvider: "About the provider",
       aboutBodyPrefix: "is a",
       aboutBodyMid: "offering supervised training on",
-      aboutBodyEnd: "cases. Identity and credentials verified by DentTrain.",
+      aboutBodyEnd: "cases. Identity and credentials verified by DenTech.",
       tasks: {
         Clinical: [
           "Chairside assistance during examinations and procedures",
@@ -281,11 +281,13 @@ export const dictionaries = {
       hide: "Hide",
       submit: "Sign in",
       submitting: "Signing in…",
-      newHere: "New to DentTrain?",
+      newHere: "New to DenTech?",
       createLink: "Create an account",
-      demoHint: "Demo account",
+      demoHint: "Student demo",
+      doctorHint: "Doctor / Lab",
+      ownerHint: "Platform Admin",
       terms:
-        "By continuing you agree to DentTrain's terms of service and privacy policy.",
+        "By continuing you agree to DenTech's terms of service and privacy policy.",
     },
     register: {
       title: "Create your account",
@@ -308,8 +310,10 @@ export const dictionaries = {
     },
     dashboard: {
       greeting: "Good morning,",
-      providerBadge: "Provider",
+      providerBadge: "Doctor / Lab",
       traineeBadge: "Trainee",
+      adminBadge: "Platform Owner",
+      adminPanelLink: "Admin panel",
       hoursLeftPrefix: "hours left on your current rotation.",
       rotationComplete: "Rotation hours completed — ready for certification.",
       findMoreBtn: "Find more opportunities",
@@ -363,10 +367,36 @@ export const dictionaries = {
         { day: "Sat", date: "1 Mar", task: "Extraction chairside assist", hours: 2 },
       ],
     },
+    admin: {
+      title: "Platform Owner Console",
+      subtitle: "Manage users, verify clinics & labs, oversee applications, and approve training hours across DenTech.",
+      ownerBadge: "Super Admin",
+      statUsers: "Total users",
+      statTrainees: "Students",
+      statProviders: "Doctors / Labs",
+      statOpportunities: "Opportunities",
+      statApplications: "Applications",
+      statPendingHours: "Pending hours",
+      usersTitle: "Users & Roles",
+      usersSubtitle: "Assign student, doctor/lab provider, or platform owner roles.",
+      oppsTitle: "Opportunities & Verification",
+      oppsSubtitle: "Toggle verified badge or remove any listing across the platform.",
+      verifyBtn: "Verify",
+      unverifyBtn: "Unverify",
+      deleteBtn: "Delete",
+      appsTitle: "All Applications",
+      hoursTitle: "All Training Hour Logs",
+      approveBtn: "Approve",
+      rejectBtn: "Reject",
+      roleTrainee: "Trainee",
+      roleProvider: "Doctor / Lab",
+      roleAdmin: "Admin",
+      selfTag: "You",
+    },
   },
   ar: {
     brand: {
-      homeAria: "الرئيسية - DentTrain",
+      homeAria: "الرئيسية - DenTech",
       tagline:
         "تدريب طب أسنان تحت إشراف للطلاب والخريجين — مع توثيق كل ساعة واعتمادها بشهادة إتمام.",
     },
@@ -397,14 +427,14 @@ export const dictionaries = {
       signIn: "تسجيل الدخول",
       createAccount: "إنشاء حساب",
       dashboard: "لوحة التحكم",
-      copyright: "© 2026 DentTrain. جميع الحقوق محفوظة.",
+      copyright: "© 2026 DenTech. جميع الحقوق محفوظة.",
       disclaimer: "جميع التدريبات تتم تحت إشراف متخصصين مرخصين.",
     },
     hero: {
       badge: "لطلاب وخريجي طب الأسنان والتركيبات",
       title: "تدريب أسنان تحت إشراف، موثّق ساعة بساعة.",
       subtitle:
-        "يربط DentTrain الطلاب والخريجين بالعيادات والمعامل التي توفر تدريباً عملياً حقيقياً — ويحوّل كل جلسة إلى ساعات موثّقة نحو شهادة الإتمام.",
+        "يربط DenTech الطلاب والخريجين بالعيادات والمعامل التي توفر تدريباً عملياً حقيقياً — ويحوّل كل جلسة إلى ساعات موثّقة نحو شهادة الإتمام.",
       browseBtn: "تصفح الفرص",
       postBtn: "أضف فرصة تدريب",
       floatingTitle: "فرصة جديدة · القاهرة",
@@ -450,7 +480,7 @@ export const dictionaries = {
     problem: {
       title: "جانبان لنفس الفجوة.",
       subtitle:
-        "التدريب العملي نادر للطلاب والأيدي المساعدة نادرة للعيادات. DentTrain هو المكان الذي يلتقي فيه الطرفان.",
+        "التدريب العملي نادر للطلاب والأيدي المساعدة نادرة للعيادات. DenTech هو المكان الذي يلتقي فيه الطرفان.",
       trainees: {
         heading: "للمتدربين",
         intro:
@@ -518,7 +548,7 @@ export const dictionaries = {
       items: [
         {
           quote:
-            "أرسلت أربعين طلباً بمفردي قبل ذلك. خلال أسبوعين على DentTrain حصلت على كرسي ومشرف وسجل تدريب قبلته جامعتي.",
+            "أرسلت أربعين طلباً بمفردي قبل ذلك. خلال أسبوعين على DenTech حصلت على كرسي ومشرف وسجل تدريب قبلته جامعتي.",
           name: "نور أ.",
           role: "طالبة طب أسنان - السنة الخامسة",
           location: "القاهرة",
@@ -616,7 +646,7 @@ export const dictionaries = {
       aboutProvider: "عن الجهة المقدّمة للتدريب",
       aboutBodyPrefix: "هو",
       aboutBodyMid: "يقدم تدريباً تحت الإشراف في حالات",
-      aboutBodyEnd: "الهوية والاعتمادات موثّقة عبر DentTrain.",
+      aboutBodyEnd: "الهوية والاعتمادات موثّقة عبر DenTech.",
       tasks: {
         Clinical: [
           "مساعدة بجانب الكرسي أثناء الكشف والإجراءات",
@@ -642,11 +672,13 @@ export const dictionaries = {
       hide: "إخفاء",
       submit: "تسجيل الدخول",
       submitting: "جاري الدخول…",
-      newHere: "جديد في DentTrain؟",
+      newHere: "جديد في DenTech؟",
       createLink: "إنشاء حساب",
-      demoHint: "حساب تجريبي",
+      demoHint: "حساب الطالب",
+      doctorHint: "حساب الطبيب / المعمل",
+      ownerHint: "أدمن المنصة",
       terms:
-        "بالمتابعة فإنك توافق على شروط الخدمة وسياسة الخصوصية الخاصة بـ DentTrain.",
+        "بالمتابعة فإنك توافق على شروط الخدمة وسياسة الخصوصية الخاصة بـ DenTech.",
     },
     register: {
       title: "أنشئ حسابك",
@@ -669,8 +701,10 @@ export const dictionaries = {
     },
     dashboard: {
       greeting: "أهلاً،",
-      providerBadge: "مقدّم تدريب",
+      providerBadge: "طبيب / معمل",
       traineeBadge: "متدرب",
+      adminBadge: "مالك المنصة",
+      adminPanelLink: "لوحة الإدارة",
       hoursLeftPrefix: "ساعة متبقية في دورتك الحالية.",
       rotationComplete: "اكتملت ساعات الدورة — جاهز لإصدار الشهادة.",
       findMoreBtn: "ابحث عن فرص أخرى",
@@ -723,6 +757,32 @@ export const dictionaries = {
         { day: "الأربعاء", date: "26 فبراير", task: "بروتوكول التعقيم", hours: 4 },
         { day: "السبت", date: "1 مارس", task: "مساعدة كرسي · خلع", hours: 2 },
       ],
+    },
+    admin: {
+      title: "لوحة تحكم مالك المنصة",
+      subtitle: "إدارة المستخدمين، توثيق العيادات والمعامل، متابعة الطلبات، ومراجعة ساعات التدريب في DenTech.",
+      ownerBadge: "الأدمن الأساسي",
+      statUsers: "إجمالي المستخدمين",
+      statTrainees: "الطلاب",
+      statProviders: "الأطباء / المعامل",
+      statOpportunities: "فرص التدريب",
+      statApplications: "الطلبات",
+      statPendingHours: "ساعات معلّقة",
+      usersTitle: "المستخدمون والصلاحيات",
+      usersSubtitle: "تعديل صلاحية كل حساب بين متدرب أو طبيب/معمل أو أدمن.",
+      oppsTitle: "الفرص والتوثيق",
+      oppsSubtitle: "تفعيل أو إيقاف شارة التوثيق لأي عيادة/معمل أو حذف أي فرصة.",
+      verifyBtn: "توثيق",
+      unverifyBtn: "إلغاء التوثيق",
+      deleteBtn: "حذف",
+      appsTitle: "جميع الطلبات",
+      hoursTitle: "جميع سجلات ساعات التدريب",
+      approveBtn: "اعتماد",
+      rejectBtn: "رفض",
+      roleTrainee: "متدرب",
+      roleProvider: "طبيب / معمل",
+      roleAdmin: "أدمن",
+      selfTag: "أنت",
     },
   },
 } as const;

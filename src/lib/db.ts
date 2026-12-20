@@ -8,6 +8,8 @@ import { opportunities as seedOpportunities } from "./mock-data";
 
 export const DEMO_EMAIL = "demo@denttrain.com";
 export const DEMO_PASSWORD = "demo1234";
+export const DOCTOR_EMAIL = "doctor@dentech.com";
+export const DOCTOR_PASSWORD = "doctor1234";
 export const ADMIN_USERNAME = "admin";
 export const ADMIN_PASSWORD = "admin";
 
@@ -135,17 +137,37 @@ function openDatabase(): DatabaseSync {
     );
   }
 
-  // Ensure the quick admin account exists on both new and existing databases.
+  // Ensure the quick platform owner (super admin) account exists with role = 'admin'.
   const existingAdmin = database
-    .prepare("SELECT id FROM users WHERE email = ?")
-    .get(ADMIN_USERNAME);
+    .prepare("SELECT id, role FROM users WHERE email = ?")
+    .get(ADMIN_USERNAME) as { id: string; role: string } | undefined;
 
   if (!existingAdmin) {
     insertSeedUser.run(
       randomUUID(),
-      "Admin",
+      "Platform Admin",
       ADMIN_USERNAME,
       hashPassword(ADMIN_PASSWORD),
+      "admin",
+      new Date().toISOString(),
+    );
+  } else if (existingAdmin.role !== "admin") {
+    database
+      .prepare("UPDATE users SET role = 'admin', name = 'Platform Admin' WHERE id = ?")
+      .run(existingAdmin.id);
+  }
+
+  // Ensure a dedicated Doctor / Clinic Provider demo account exists.
+  const existingDoctor = database
+    .prepare("SELECT id FROM users WHERE email = ?")
+    .get(DOCTOR_EMAIL);
+
+  if (!existingDoctor) {
+    insertSeedUser.run(
+      randomUUID(),
+      "Dr. Hind Hassan",
+      DOCTOR_EMAIL,
+      hashPassword(DOCTOR_PASSWORD),
       "provider",
       new Date().toISOString(),
     );

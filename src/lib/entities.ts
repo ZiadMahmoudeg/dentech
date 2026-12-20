@@ -8,6 +8,41 @@ export type DynamicOpportunity = Opportunity & {
 
 export type ApplicationStatus = "Submitted" | "Under review" | "Accepted";
 
+export type ManagedUser = {
+  id: string;
+  name: string;
+  email: string;
+  role: "trainee" | "provider" | "admin";
+  createdAt: string;
+};
+
+export async function listAllUsers(): Promise<ManagedUser[]> {
+  await io();
+  const rows = getDb()
+    .prepare(
+      "SELECT id, name, email, role, created_at AS createdAt FROM users ORDER BY created_at ASC",
+    )
+    .all() as unknown as Array<{
+    id: string;
+    name: string;
+    email: string;
+    role: string;
+    createdAt: string;
+  }>;
+  return rows.map((row) => ({
+    id: String(row.id),
+    name: String(row.name),
+    email: String(row.email),
+    role:
+      row.role === "admin"
+        ? "admin"
+        : row.role === "provider"
+          ? "provider"
+          : "trainee",
+    createdAt: String(row.createdAt),
+  }));
+}
+
 export type DynamicApplication = {
   id: string;
   userId: string;

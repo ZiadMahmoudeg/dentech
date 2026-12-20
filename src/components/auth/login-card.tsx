@@ -27,11 +27,23 @@ export function LoginCard() {
           </div>
         </div>
 
-        <p className="mt-6 rounded-lg border border-dashed border-line bg-frost px-4 py-3 text-center text-xs leading-relaxed text-muted">
-          {t.login.demoHint} ·{" "}
-          <span className="font-medium text-sea">demo@denttrain.com</span> ·{" "}
-          <span className="font-medium text-sea">demo1234</span>
-        </p>
+        <div className="mt-6 space-y-2 rounded-lg border border-dashed border-line bg-frost px-4 py-3 text-center text-xs leading-relaxed text-muted">
+          <p>
+            {t.login.demoHint} ·{" "}
+            <span className="font-medium text-sea">demo@denttrain.com</span> /{" "}
+            <span className="font-medium text-sea">demo1234</span>
+          </p>
+          <p>
+            {t.login.doctorHint} ·{" "}
+            <span className="font-medium text-sea">doctor@dentech.com</span> /{" "}
+            <span className="font-medium text-sea">doctor1234</span>
+          </p>
+          <p>
+            {t.login.ownerHint} ·{" "}
+            <span className="font-medium text-sea">admin</span> /{" "}
+            <span className="font-medium text-sea">admin</span>
+          </p>
+        </div>
 
         <p className="mt-4 text-center text-xs leading-relaxed text-muted">
           {t.login.terms}

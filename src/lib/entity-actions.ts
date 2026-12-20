@@ -56,8 +56,8 @@ export async function createOpportunityAction(
   formData: FormData,
 ): Promise<ActionState> {
   const user = await getSessionUser();
-  if (!user || user.role !== "provider") {
-    return { error: "Only provider accounts can publish opportunities." };
+  if (!user || (user.role !== "provider" && user.role !== "admin")) {
+    return { error: "Only doctor/lab or admin accounts can publish opportunities." };
   }
 
   const title = String(formData.get("title") ?? "").trim();
@@ -125,7 +125,7 @@ export async function deleteOpportunityAction(
   opportunityId: string,
 ): Promise<void> {
   const user = await getSessionUser();
-  if (!user || user.role !== "provider") return;
+  if (!user || (user.role !== "provider" && user.role !== "admin")) return;
 
   getDb()
     .prepare("DELETE FROM opportunities WHERE id = ?")
@@ -134,6 +134,46 @@ export async function deleteOpportunityAction(
   revalidatePath("/");
   revalidatePath("/opportunities");
   revalidatePath("/dashboard");
+  revalidatePath("/admin");
+}
+
+export async function toggleOpportunityVerifiedAction(
+  opportunityId: string,
+  nextVerified: boolean,
+): Promise<void> {
+  const user = await getSessionUser();
+  if (!user || user.role !== "admin") return;
+
+  getDb()
+    .prepare("UPDATE opportunities SET verified = ? WHERE id = ?")
+    .run(nextVerified ? 1 : 0, opportunityId);
+
+  revalidatePath("/");
+  revalidatePath("/opportunities");
+  revalidatePath(`/opportunities/${opportunityId}`);
+  revalidatePath("/admin");
+}
+
+export async function updateUserRoleAction(
+  userId: string,
+  role: "trainee" | "provider" | "admin",
+): Promise<void> {
+  const user = await getSessionUser();
+  if (!user || user.role !== "admin") return;
+
+  const allowed = ["trainee", "provider", "admin"];
+  if (!allowed.includes(role)) return;
+
+  getDb().prepare("UPDATE users SET role = ? WHERE id = ?").run(role, userId);
+  revalidatePath("/admin");
+}
+
+export async function deleteUserAction(userId: string): Promise<void> {
+  const user = await getSessionUser();
+  if (!user || user.role !== "admin" || user.id === userId) return;
+
+  getDb().prepare("DELETE FROM users WHERE id = ?").run(userId);
+  revalidatePath("/admin");
 }
 
 export async function updateApplicationStatusAction(
@@ -141,7 +181,7 @@ export async function updateApplicationStatusAction(
   status: ApplicationStatus,
 ): Promise<void> {
   const user = await getSessionUser();
-  if (!user || user.role !== "provider") return;
+  if (!user || (user.role !== "provider" && user.role !== "admin")) return;
 
   const allowed: ApplicationStatus[] = ["Submitted", "Under review", "Accepted"];
   if (!allowed.includes(status)) return;
@@ -151,6 +191,7 @@ export async function updateApplicationStatusAction(
     .run(status, applicationId);
 
   revalidatePath("/dashboard");
+  revalidatePath("/admin");
 }
 
 export async function addTrainingLogAction(
@@ -184,7 +225,7 @@ export async function reviewTrainingLogAction(
   status: LogStatus,
 ): Promise<void> {
   const user = await getSessionUser();
-  if (!user || user.role !== "provider") return;
+  if (!user || (user.role !== "provider" && user.role !== "admin")) return;
 
   const allowed: LogStatus[] = ["Approved", "Rejected", "Pending"];
   if (!allowed.includes(status)) return;
@@ -196,6 +237,7 @@ export async function reviewTrainingLogAction(
     .run(status, status === "Pending" ? null : user.name, logId);
 
   revalidatePath("/dashboard");
+  revalidatePath("/admin");
 }
 
 export async function deleteTrainingLogAction(logId: string): Promise<void> {

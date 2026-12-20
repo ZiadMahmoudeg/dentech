@@ -24,13 +24,13 @@ export function Logo({
     <Link
       href={href}
       className={`flex items-center gap-2.5 ${className}`}
-      aria-label="DentTrain home"
+      aria-label="DenTech home"
     >
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-on-primary">
         <ToothMark className="h-5 w-5" />
       </span>
       <span className="text-lg font-semibold tracking-tight text-sea">
-        Dent<span className="text-primary">Train</span>
+        Den<span className="text-primary">Tech</span>
       </span>
     </Link>
   );

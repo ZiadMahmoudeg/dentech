@@ -4,7 +4,7 @@ import { io } from "next/cache";
 import { getDb } from "./db";
 import { hashPassword, verifyPassword } from "./password";
 
-export type Role = "trainee" | "provider";
+export type Role = "trainee" | "provider" | "admin";
 
 export type SessionUser = {
   id: string;
@@ -19,7 +19,9 @@ const SESSION_DAYS = 7;
 const SESSION_MS = SESSION_DAYS * 24 * 60 * 60 * 1000;
 
 export function normalizeRole(value: unknown): Role {
-  return value === "provider" ? "provider" : "trainee";
+  if (value === "admin") return "admin";
+  if (value === "provider") return "provider";
+  return "trainee";
 }
 
 function hashToken(token: string): string {

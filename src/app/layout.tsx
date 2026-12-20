@@ -21,11 +21,11 @@ const figtree = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "DentTrain — Supervised dental training, documented",
-    template: "%s · DentTrain",
+    default: "DenTech — Supervised dental training, documented",
+    template: "%s · DenTech",
   },
   description:
-    "DentTrain connects dentistry and prosthetics students with clinics and labs offering supervised training — every hour logged, verified, and certificate-ready.",
+    "DenTech connects dentistry and prosthetics students with clinics and labs offering supervised training — every hour logged, verified, and certificate-ready.",
 };
 
 async function NavbarWithSession() {

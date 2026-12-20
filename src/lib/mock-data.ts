@@ -185,7 +185,7 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "I sent forty applications on my own before this. Two weeks on DentTrain and I had a chair, a supervisor, and a logbook my university actually accepted.",
+      "I sent forty applications on my own before this. Two weeks on DenTech and I had a chair, a supervisor, and a logbook my university actually accepted.",
     name: "Nour A.",
     role: "5th-year dentistry student",
     location: "Cairo",

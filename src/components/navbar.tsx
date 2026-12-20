@@ -11,7 +11,7 @@ import { useI18n } from "./language-provider";
 
 export type NavbarUser = {
   name: string;
-  role: "trainee" | "provider";
+  role: "trainee" | "provider" | "admin";
 } | null;
 
 export function Navbar({ user = null }: { user?: NavbarUser }) {
@@ -43,7 +43,7 @@ export function Navbar({ user = null }: { user?: NavbarUser }) {
           {user ? (
             <>
               <Link
-                href="/dashboard"
+                href={user.role === "admin" ? "/admin" : "/dashboard"}
                 className="btn btn-ghost px-3 py-2 text-sea"
               >
                 <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
@@ -107,11 +107,11 @@ export function Navbar({ user = null }: { user?: NavbarUser }) {
             {user ? (
               <>
                 <Link
-                  href="/dashboard"
+                  href={user.role === "admin" ? "/admin" : "/dashboard"}
                   className="btn btn-outline w-full px-4 py-3"
                   onClick={() => setOpen(false)}
                 >
-                  {t.nav.dashboard} · {user.name.split(" ")[0]}
+                  {user.role === "admin" ? t.dashboard.adminPanelLink : t.nav.dashboard} · {user.name.split(" ")[0]}
                 </Link>
                 <form action={signOutAction}>
                   <button type="submit" className="btn btn-primary w-full px-4 py-3">
